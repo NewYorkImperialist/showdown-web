@@ -28,7 +28,8 @@ your browser tab
 - `engine/` wraps poke-engine as a plain WebAssembly module (JSON state in, search result out).
   `vendor/poke-engine/` is poke-engine v0.0.48 (MIT) with a host-supplied clock for wasm.
 - `site/` builds the static site: Showdown's client plus the files above.
-- `PORT.md` has the detailed design notes and test results.
+- `PORT.md` has the detailed design notes, test results and **Known bugs (fix next)**: four bot bugs
+  to fix first when work resumes.
 
 ## Changes to Pokémon Showdown's client
 

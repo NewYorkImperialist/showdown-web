@@ -78,6 +78,28 @@ reverse damage checks only matter in "gen" mode, so they are not ported.
    `showdown` → `newyorkimperialist.github.io` at Spaceship; HTTPS enforced. Strength check before
    launch: 23/68 vs Foul Play (Python bot: 32–42/100), run started before the sleep-turns fix.
 
+## Known bugs (fix next)
+
+**This is the planned first task when work resumes.** These four bugs come from the original Python bot
+(poke-env + `showdown_rl/search.py`) and were ported on purpose so the TypeScript bot matches the version
+measured at 42/100 vs Foul Play. Fixing them should make the bot stronger; none should make it weaker.
+
+| # | Bug | Fix | Where | Effort |
+|---|---|---|---|---|
+| 1 | **Weather always reads as freshly set.** poke-env resets the weather's start turn on every `[upkeep]` message, so `battleToState` always reports 4–5 turns left and the search never plans around weather ending. | Track the real start turn (set on the `-weather` that starts it, not on upkeep) and report 5 − elapsed, or 8 − elapsed when the setter's weather rock is deduced (`inference.ts` already deduces rocks). | `bot/battle.ts` (weather tracking), `bot/state.ts` | ~20 min |
+| 2 | **Locked moves, recharge, partial trapping and Stockpile never reach the engine.** `lockedmove`, `mustrecharge`, `partiallytrapped`, `stockpile1-3` are in the volatile list, but poke-env never produces those names (it uses `STOCKPILE`, `WRAP`/`BIND`/..., and a separate recharge field), so Outrage lock-in, Hyper Beam recharge, Fire Spin/Wrap trapping and Stockpile layers are invisible to the search. | Map poke-env's effects/fields to poke-engine's names (and durations where needed). Check the request too (`trapped`, single forced move). | `bot/effects.ts`, `bot/pokemon.ts`, `bot/state.ts` (`volatiles`) | ~1–1.5 h |
+| 3 | **Destiny Bond never ends.** poke-env doesn't apply its own `ends_on_move` list, so Destiny Bond stays in the engine state until switch or faint. | Clear it when that Pokémon next uses a move. | `bot/pokemon.ts` / `bot/effects.ts` | ~15 min |
+| 4 | **Wrong Heavy-Duty Boots deduction.** No Stealth Rock damage on switch-in ⇒ Boots, unless Magic Guard is *revealed*; an unrevealed Magic Guard user is wrongly given Boots. | Only deduce Boots if none of the species' possible abilities is Magic Guard (or Magic Guard is ruled out). | `bot/inference.ts` | ~15 min |
+
+After fixing:
+- Update `parity/check.ts` so these are expected differences from the Python recordings (the recordings come
+  from the buggy Python bot). Recordings: `showdown-web-parity-data.tar.gz` in the private `showdown-rl`
+  release `archive-2026-11-19`, extract into `parity/`.
+- Check strength vs Foul Play with `parity/play_server.ts` on a local Showdown server (server and Foul Play
+  come from the same archive release; see `scripts/foulplay.sh` in showdown-rl). Two options:
+  a quick ~50-game sanity check then deploy (`node site/build.mjs && site/deploy.sh`), or 300–400 games per
+  version to measure the gain (the Python bot's score varied 32–42/100 between runs; the port scored 28/78).
+
 ## Notes
 
 - Package versions are pinned (see package.json). @pkmn/client 0.7.4 needs @pkmn/data 0.10.x.
