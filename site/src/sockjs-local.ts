@@ -50,6 +50,26 @@ class LocalSockJS {
 
 (window as any).SockJS = LocalSockJS;
 
+// ---- "Battle showdown-rl" button ------------------------------------------------------------
+// The main menu's big search button already starts a game against the bot here; relabel it so that
+// is obvious. The client rewrites the button's text whenever a search ends, so watch for its
+// default label and replace it each time (our label doesn't contain it, so this can't loop).
+
+const DEFAULT_LABEL = "Find a random opponent";
+const BOT_LABEL = "<strong>Battle showdown-rl</strong><br /><small>The bot runs in your browser</small>";
+
+function relabel(root: ParentNode) {
+  root.querySelectorAll<HTMLButtonElement>('button.big[name="search"]').forEach((b) => {
+    if (b.textContent?.includes(DEFAULT_LABEL)) b.innerHTML = BOT_LABEL;
+  });
+}
+
+new MutationObserver(() => relabel(document)).observe(document.documentElement, {
+  childList: true,
+  subtree: true,
+  characterData: true,
+});
+
 // ---- login server stand-in -----------------------------------------------------------------
 
 function loginReply(params: URLSearchParams): string {

@@ -36,7 +36,9 @@ interface Game {
   ended: boolean;
 }
 
-const user = { name: " Guest " + (1 + Math.floor(Math.random() * 9000)), named: false, avatar: 1 };
+// Visitors start with a ready-made name, so "Battle showdown-rl" works in one click (the client asks
+// guests for a name first). "Choose name" still renames; a name chosen before is restored on load.
+const user = { name: "Trainer" + (1000 + Math.floor(Math.random() * 9000)), named: true, avatar: 1 };
 const games = new Map<string, Game>();
 let battleCounter = 1;
 
