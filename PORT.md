@@ -73,7 +73,10 @@ reverse damage checks only matter in "gen" mode, so they are not ported.
    (found by the Foul Play run; the Python bot fell back to its network there). Affects 3/6,802 recorded
    decisions, all of which would have crashed.
 5. **Strength check**: TS bot (Node) vs Foul Play on the local server, 100 games, expect ≈ 40%.
-6. **Deploy**: static hosting at showdown.jaydenlin.net.
+6. **Deploy** — DONE (2026-12-01): https://showdown.jaydenlin.net, GitHub Pages from the `gh-pages`
+   branch of NewYorkImperialist/showdown-web (`node site/build.mjs && site/deploy.sh`). DNS: CNAME
+   `showdown` → `newyorkimperialist.github.io` at Spaceship; HTTPS enforced. Strength check before
+   launch: 23/68 vs Foul Play (Python bot: 32–42/100), run started before the sleep-turns fix.
 
 ## Notes
 
