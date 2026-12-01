@@ -1,0 +1,19 @@
+{
+  "name": "showdown-web",
+  "private": true,
+  "type": "module",
+  "description": "showdown-rl in the browser: Showdown's client, battle engine and the search bot, all client-side.",
+  "dependencies": {
+    "@pkmn/client": "0.7.4",
+    "@pkmn/data": "0.10.15",
+    "@pkmn/dex": "0.10.15",
+    "@pkmn/protocol": "0.7.4",
+    "@pkmn/randoms": "0.11.0",
+    "@pkmn/sim": "0.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

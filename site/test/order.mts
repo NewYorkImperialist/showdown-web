@@ -1,0 +1,15 @@
+import { BattleStreams, Teams } from "@pkmn/sim";
+import { TeamGenerators } from "@pkmn/randoms";
+Teams.setGeneratorFactory(TeamGenerators);
+const s = BattleStreams.getPlayerStreams(new BattleStreams.BattleStream());
+let n = 0;
+(async () => { for await (const c of s.p2) { const kinds = c.split("\n").filter(Boolean).map(l => l.split("|")[1]).filter(Boolean); console.log(`chunk ${n++}: ${kinds.slice(0,4).join(",")}${kinds.length>4?",…":""} (${kinds.length} lines)`); if (n > 8) process.exit(0); } })();
+(async () => { for await (const c of s.p1) { if (c.includes("|request|") && !c.includes('"wait"')) s.p1.write("default"); } })();
+setInterval(()=>{},1000);
+let reqs = 0;
+const orig = s.p2.write.bind(s.p2);
+(async () => {})();
+s.omniscient.write(`>start {"formatid":"gen9randombattle"}\n>player p1 {"name":"A"}\n>player p2 {"name":"B"}`);
+setTimeout(() => s.p2.write("default"), 50);
+setTimeout(() => s.p2.write("default"), 150);
+setTimeout(() => s.p2.write("default"), 250);

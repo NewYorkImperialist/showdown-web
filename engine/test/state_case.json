@@ -1,0 +1,28 @@
+{
+  "side_one": {
+    "pokemon": [
+      {"id":"garchomp","level":77,"types":["dragon","ground"],"base_types":["dragon","ground"],"hp":251,"maxhp":281,"ability":"roughskin","item":"choicescarf","attack":231,"defense":192,"special_attack":160,"special_defense":177,"speed":211,"weight_kg":95.0,"tera_type":"steel",
+       "moves":[{"id":"earthquake","pp":16},{"id":"outrage","pp":16},{"id":"stoneedge","pp":8},{"id":"firefang","pp":24}]},
+      {"id":"pikachu","level":92,"types":["electric","typeless"],"base_types":["electric","typeless"],"hp":200,"maxhp":200,"ability":"lightningrod","item":"lightball","attack":180,"defense":120,"special_attack":170,"special_defense":150,"speed":250,"weight_kg":6.0,"tera_type":"electric",
+       "moves":[{"id":"thunderbolt"},{"id":"voltswitch"},{"id":"surf"},{"id":"knockoff"}]}
+    ],
+    "side_conditions": {"stealth_rock": 1},
+    "volatile_statuses": ["confusion"],
+    "volatile_status_durations": {"confusion": 2},
+    "attack_boost": 1,
+    "last_used_move": "move:0"
+  },
+  "side_two": {
+    "pokemon": [
+      {"id":"heatran","level":79,"types":["fire","steel"],"base_types":["fire","steel"],"hp":180,"maxhp":270,"ability":"flashfire","item":"leftovers","attack":150,"defense":200,"special_attack":230,"special_defense":200,"speed":170,"status":"burn","weight_kg":430.0,"tera_type":"grass",
+       "moves":[{"id":"magmastorm"},{"id":"earthpower"},{"id":"stealthrock"},{"id":"taunt"}]},
+      {"fainted_placeholder": true}
+    ],
+    "speed_boost": -1
+  },
+  "weather": "sun",
+  "weather_turns_remaining": 3,
+  "terrain": "electricterrain",
+  "terrain_turns_remaining": 2,
+  "trick_room": false
+}

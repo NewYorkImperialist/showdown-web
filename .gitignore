@@ -1,0 +1,7 @@
+node_modules/
+dist/
+client-src/
+engine/target/
+# recorded games and decisions (large; regenerate with the scripts in parity/)
+parity/data/
+.DS_Store
